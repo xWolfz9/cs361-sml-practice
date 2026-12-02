@@ -94,3 +94,65 @@ fun concat([],L) = L
 concat([1,2],[3,4,5]);
 concat([],[1,2]);
 concat([1,2],[]);
+
+(*new*)
+
+fun length(L) =
+  if (L=nil) then 0
+  else 1+length(tl(L));
+ 
+length[1,2,3];
+length[[5],[4],[3],[2,1]];
+length[];
+ 
+fun doubleall(L) =
+  if L=[] then []
+  else (2*hd(L))::doubleall(tl(L));
+ 
+doubleall[1,3,5,7];
+ 
+fun reverse(L) =
+  if L = nil then nil
+  else reverse(tl(L)) @ [hd(L)];
+ 
+reverse [1,2,3];
+reverse nil;
+ 
+(1,2) = (2,3);
+[1, 2] = [1, 2, 3];
+[1, 2] <> [1, 2, 3];
+ 
+fun reverse(nil) = nil
+  | reverse(x::xs) = reverse(xs) @ [x];
+ 
+reverse [1,2,3];
+ 
+fun fact(0) = 1
+  | fact(n) = n*fact(n-1);
+ 
+fact(5);
+ 
+fun reverse(L) =
+  if L = nil then nil
+  else reverse(tl(L)) @ [hd(L)];
+ 
+fun reverse1(nil) = nil
+  | reverse1(x::L) = reverse1(L) @ [x];
+ 
+reverse1 [1.0,2.0,3.0];
+ 
+fun apply(f,L) =
+  if (L=[]) then []
+  else f(hd(L))::(apply(f,tl(L)));
+ 
+fun square(x) = (x:int)*x;
+ 
+apply(square,[2,3,4]);
+ 
+apply(double,[1,3,5,7]);
+ 
+map;
+ 
+fun f(x) = if x = 0 then 1 else 5;
+ 
+map f [1, 2, 4];
